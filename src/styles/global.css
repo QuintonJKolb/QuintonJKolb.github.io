@@ -1,0 +1,62 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* The palette is a circuit board: green solder mask, gold pads, white silkscreen. */
+:root {
+  --bg: #0a1f19;
+  --raised: #0f2b23;
+  --line: #234a3d;
+  --ink: #f0f5ee;
+  --ink-2: #b2c8bc;
+  --gold: #e6b450;
+  --gold-ink: #e6b450;
+  --btn-bg: #e6b450;
+  --btn-fg: #15241d;
+  --board: #11402f;
+  --board-edge: #1d5c45;
+  --trace: #2b7a5c;
+  --silk: #f0f5ee;
+  --max: 1180px;
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f3f6f1;
+  --raised: #ffffff;
+  --line: #cfdad1;
+  --ink: #10271f;
+  --ink-2: #456055;
+  --gold-ink: #82590a;
+  --btn-bg: #11402f;
+  --btn-fg: #ffffff;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
+h1, h2 { font-stretch: 118%; font-weight: 720; letter-spacing: -.025em; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
+h3 { font-size: clamp(1.4rem, 2.4vw, 1.875rem); font-weight: 680; font-stretch: 108%; letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 128px); }
+.section > .wrap > h2 { margin-bottom: clamp(32px, 5vw, 56px); }
+.muted { color: var(--ink-2); }
+.dates { color: var(--gold-ink); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--line); font-weight: 620; text-decoration: none; transition: border-color .15s, filter .15s; }
+.btn:hover { border-color: var(--gold-ink); }
+.btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

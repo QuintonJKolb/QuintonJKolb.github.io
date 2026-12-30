@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import ProjectViewer from '../components/ProjectViewer.astro';
+import { profile, jobs, schools, projects } from '../data/profile';
+---
+<Base title={`${profile.name}, ${profile.title.toLowerCase()}`} description={profile.intro}>
+  <section class="hero wrap">
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="intro">{profile.intro}</p>
+      <div class="actions">
+        {projects.length > 0
+          ? <a class="btn primary" href="#projects">See my projects</a>
+          : <a class="btn primary" href="#work">See my work</a>}
+        <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
+      </div>
+    </div>
+    <Board />
+  </section>
+
+  <section class="section band" id="work">
+    <div class="wrap">
+      <h2>Work</h2>
+      <div class="rows">
+        {jobs.map((j) => (
+          <article class="row">
+            <div>
+              <h3>{j.url ? <a href={j.url}>{j.company}</a> : j.company}</h3>
+              {j.role && <p class="role">{j.role}</p>}
+              {j.dates && <p class="dates">{j.dates}</p>}
+            </div>
+            <div>
+              <p class="muted">{j.about}</p>
+              {j.did && <ul class="list">{j.did.map((d) => <li>{d}</li>)}</ul>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+  <section class="section" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      {projects.map((p, i) => (
+        <article class="project">
+          <div class="row plain">
+            <div>
+              <h3>{p.name}</h3>
+              {p.url && <a class="btn visit" href={p.url}>Visit the site</a>}
+            </div>
+            <div>
+              <p>{p.summary}</p>
+              <ul class="list muted">{p.details.map((d) => <li>{d}</li>)}</ul>
+            </div>
+          </div>
+          {p.shots.length > 0 && <ProjectViewer id={`project-${i}`} name={p.name} shots={p.shots} />}
+        </article>
+      ))}
+    </div>
+  </section>
+  )}
+
+  <section class:list={['section', projects.length > 0 && 'band']} id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="rows">
+        {schools.map((s) => (
+          <article class="row">
+            <h3>{s.name}</h3>
+            <div>
+              {s.subject && <p>{s.subject}</p>}
+              {s.dates && <p class="dates">{s.dates}</p>}
+              {s.notes && <ul class="list muted">{s.notes.map((n) => <li>{n}</li>)}</ul>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class:list={['section', projects.length === 0 && 'band']} id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      <div class="actions">
+        <a class="btn" href={profile.linkedin}>LinkedIn</a>
+        <a class="btn" href={profile.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 8vw, 112px); }
+  h1 { font-size: clamp(3rem, 6.6vw, 5.25rem); line-height: .96; }
+  .intro { margin-top: 24px; font-size: clamp(1.125rem, 1.6vw, 1.25rem); color: var(--ink-2); max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .band { background: var(--raised); border-block: 1px solid var(--line); }
+  #contact { border-bottom: 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 5vw, 72px); padding-block: 36px; border-top: 1px solid var(--line); }
+  .row p { max-width: 38em; }
+  .row.plain { border: 0; padding-top: 0; }
+  .rows .row:last-child { padding-bottom: 0; }
+  h3 a { text-decoration-color: var(--gold-ink); text-decoration-thickness: 2px; }
+  .role, h3 + .dates { margin-top: 10px; }
+  .list { margin-top: 18px; display: grid; gap: 10px; }
+  .list li { padding-left: 24px; position: relative; max-width: 38em; }
+  .list li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--gold-ink); }
+  .visit { margin-top: 20px; }
+  .project + .project { margin-top: 96px; }
+  .mail { font-size: clamp(1.25rem, 4.4vw, 2.5rem); font-weight: 600; letter-spacing: -.015em; }
+  .mail a { text-decoration-color: var(--gold-ink); text-decoration-thickness: 2px; }
+  @media (max-width: 860px) { .hero, .row { grid-template-columns: minmax(0, 1fr); } }
+</style>
